@@ -1,0 +1,3 @@
+Aquí van las fotos de los productos.
+El nombre de cada foto debe ser igual al que aparece en img:"..." dentro de productos.js.
+Mientras una foto no esté aquí, la página usa la de Beacons.
