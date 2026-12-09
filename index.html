@@ -189,6 +189,14 @@ main{padding:28px max(5vw,16px) 64px;max-width:1240px;margin:0 auto}
 </section>
 
 <style>
+.aviso{position:fixed;left:50%;bottom:24px;z-index:50;translate:-50% 0;width:min(440px,calc(100% - 32px));background:var(--tierra);color:var(--crema);border-radius:20px;padding:16px 20px;box-shadow:0 20px 40px -16px #3b241799;display:grid;gap:4px;opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .35s,transform .35s}
+.aviso.ver{opacity:1;transform:none}
+.aviso b{font-weight:700}
+.aviso span{font-size:14px;color:#e6d6c4}
+</style>
+<div class="aviso" id="aviso" role="status" aria-live="polite"><b>Mensaje copiado ♡</b><span>En el chat de Instagram mantén presionado y elige "Pegar" para enviarlo.</span></div>
+
+<style>
 footer{background:var(--tierra);color:var(--crema);text-align:center;padding:44px max(5vw,16px)}
 footer .script{font-size:40px;display:block;line-height:1}
 footer p{margin:8px 0 0;color:#e6d6c4;font-size:15px}
@@ -224,10 +232,8 @@ const tipo = x => `<span class="tipo"><i></i>${x.m==="g"?"Marco grueso":"Marco d
 const etiqueta = x => x.agotado ? `<span class="tag ago">Agotado temporalmente</span>` : (x.antes ? `<span class="tag of">-${Math.round((1-x.p/x.antes)*100)}%</span>` : x.nuevo ? `<span class="tag">Nuevo ♡</span>` : "")
   + (x.c ? `<span class="tag color">Lente de color</span>` : "");
 const precio = x => `<div class="precio">${peso(x.p)}${x.antes?`<span class="antes">${peso(x.antes)}</span>`:""}</div>`;
-const pedir = x => {
-  const msg = `Hola ♡ quiero pedir la ${x.n} (${peso(x.p)}). ¿Está disponible?`;
-  return WHATSAPP ? `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}` : "https://ig.me/m/cieloysol_accesorios";
-};
+const mensaje = x => `Hola ♡ me interesa la ${x.n} (${peso(x.p)}). ¿Está disponible?`;
+const pedir = x => WHATSAPP ? `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensaje(x))}` : "https://ig.me/m/cieloysol_accesorios";
 
 const lema = "Lentes de sol y fiesta · sin género ni etiqueta";
 document.getElementById("cinta").innerHTML = Array(8).fill(`<span>${lema}</span>`).join("");
@@ -256,7 +262,7 @@ function pintar(){
         <h2 title="${esc(x.n)}">${esc(x.n)}</h2>
         ${precio(x)}
         <div class="acciones">
-          ${x.agotado?`<span class="btn off">Agotado</span>`:`<a class="btn llena" href="${pedir(x)}" target="_blank" rel="noopener">Pedir</a>`}
+          ${x.agotado?`<span class="btn off">Agotado</span>`:`<a class="btn llena pedir" href="${pedir(x)}" data-n="${esc(x.n)}" target="_blank" rel="noopener">Pedir</a>`}
           <a class="btn vacia" href="#${slug(x)}">Ver más</a>
         </div>
       </div>
@@ -302,7 +308,7 @@ function abrir(){
       <ul class="lista">${x.f.map(f=>`<li>${esc(f)}</li>`).join("")}</ul>
       ${x.t?`<div class="tambien">✨ Disponible también en ${esc(x.t)}</div>`:""}
       <div class="envio"><span>🚚 Envíos nacionales</span><span>🏍️ Domicilios en Tuluá por $2.000</span></div>
-      ${x.agotado?`<span class="btn off">Agotado temporalmente</span>`:`<a class="btn llena" href="${pedir(x)}" target="_blank" rel="noopener">Pedir esta referencia</a>`}
+      ${x.agotado?`<span class="btn off">Agotado temporalmente</span>`:`<a class="btn llena pedir" href="${pedir(x)}" data-n="${esc(x.n)}" target="_blank" rel="noopener">Pedir esta referencia</a>`}
     </div>`;
   const parecidas = [...P.filter(p=>p!==x && p.m===x.m), ...P.filter(p=>p!==x && p.m!==x.m)];
   otras.innerHTML = parecidas.map(p=>`<a class="mini" href="#${slug(p)}"><div><img src="${foto(p)}" onerror="${respaldo(p)}" alt="" loading="lazy"></div><span>${esc(p.n)}</span></a>`).join("");
@@ -360,6 +366,19 @@ slides.forEach(s=>s.addEventListener("click", e=>{
   document.getElementById("catalogo").scrollIntoView({behavior:"smooth"});
 }));
 reiniciar();
+
+// ---- Pedir por Instagram: copia el mensaje antes de abrir el chat ----
+const aviso = document.getElementById("aviso");
+document.addEventListener("click", e => {
+  const a = e.target.closest("a.pedir"); if(!a || WHATSAPP) return;
+  const x = P.find(p => p.n === a.dataset.n); if(!x) return;
+  const t = mensaje(x);
+  const ok = () => { aviso.classList.add("ver"); clearTimeout(aviso._t); aviso._t = setTimeout(()=>aviso.classList.remove("ver"), 6000); };
+  try {
+    if(navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(ok, ()=>{});
+    else { const ta = document.createElement("textarea"); ta.value = t; ta.style.cssText="position:fixed;opacity:0"; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); ok(); }
+  } catch(err) {}
+});
 
 pintar();
 abrir();
