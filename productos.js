@@ -21,11 +21,12 @@ const UV = "Lentes con protección UV";
 // m: "d" = marco delgado, "g" = marco grueso · c: 1 = lente de color · nuevo: 1 · antes: precio anterior (oferta)
 const P = [
  {n:"REF THUNDER | L. BORGOÑA",p:40000,m:"g",c:1,nuevo:1,f:[UV,"Color de lente borgoña","Marco negro"],t:"lente negro",img:"trueno.png",mas:["trueno-1.jpeg"]},
+ {n:"REF THUNDER | L. NEGRO",p:40000,m:"g",nuevo:1,agotado:1,f:[UV,"Color de lente negro","Marco negro"],t:"lente borgoña",img:"trueno-2.png"},
  {n:"REF TRUENO | MARCO NEGRO",p:40000,m:"g",nuevo:1,c:1,f:[UV,"Color de lente azul","Marco negro"],img:"thunder.png"},
  {n:"REF OPAL | NEGRO DEGRADÉ",p:45000,m:"d",nuevo:1,f:[UV,"Color de lente negro con degradado","Marco dorado"],t:"lente café degradé",img:"opal-negro-degrade.webp",beacons:"b3eeeba8-68af-41d4-995a-d0617c9b9348__store__product-image__6f0d41de-c3a2-45f4-9fbf-d74f1799e6a4__68d621ee-3082-4942-9baf-dc83c335db34.webp"},
  {n:"REF MIU MIU DELUXE",p:45000,m:"d",nuevo:1,d:"Referencia de moda inspirada en los famosos lentes de sol de la marca MIU MIU.",f:[UV,"Color de lente transparente","Marco delgado"],img:"miu-miu-deluxe.png",mas:["miu-miu-deluxe-1.png"]},
- {n:"REF JUICY | L. NEGRO",p:40000,m:"g",c:1,nuevo:1,f:[UV,"Color de lente negro","Marco negro"],t:"Marco animal print",img:"juicy-1.png",mas:["juicy.jpeg"]},
- {n:"REF JUICY | L. NEGRO",p:40000,m:"g",c:1,nuevo:1,,agotado:1,f:[UV,"Color de lente negro","Marco animal print"],t:"Marco negro",img:"juicy-3.png",mas:["juicy-2.png"]},
+ {n:"REF JUICY | MARCO NEGRO",p:40000,m:"g",nuevo:1,f:[UV,"Color de lente negro","Marco negro"],t:"marco animal print",img:"juicy-1.png",mas:["juicy.jpeg"]},
+ {n:"REF JUICY | ANIMAL PRINT",p:40000,m:"g",nuevo:1,agotado:1,f:[UV,"Color de lente negro","Marco animal print"],t:"marco negro",img:"juicy-3.png",mas:["juicy-2.png"]},
  {n:"REF MIU MIU | MARCO ANIMAL PRINT",p:40000,m:"g",d:"Referencia de moda inspirada en los famosos lentes de sol de la marca MIU MIU.",f:[UV,"Color de lente café"],img:"miu-miu-animal-2.png",mas:["miu-miu-animal-1.png"]},
  {n:"REF MIU MIU | MARCO NEGRO",p:40000,m:"g",d:"Referencia de moda inspirada en los famosos lentes de sol de la marca MIU MIU.",f:[UV,"Color de lente oscuro"],img:"miu-miu-negro.png"},
  {n:"REF OLA | L. NEGRO",p:40000,m:"d",d:"Referencia con estilo ojo de gato.",f:[UV,"Color de lente negro","Marco dorado"],t:"lentes de color negro y café",img:"ola.png",mas:["ola-1.png"]},
@@ -43,7 +44,7 @@ const P = [
  {n:"REF DIAMANTE | MARCO BLANCO",p:28000,antes:40000,m:"g",f:[UV,"Color de lente negro","Marco blanco","Diseño unisex"],img:"diamante-1.png",mas:["diamante-2.jpeg"]},
  {n:"REF BAHIA | MARCO BLANCO",p:28000,antes:40000,m:"g",f:[UV,"Color de lente negro","Marco blanco","Diseño unisex"],img:"bahia-1.png",mas:["bahia-2.jpeg"]},
  {n:"REF PEACH | MARCO NEGRO",p:28000,antes:40000,m:"g",f:[UV,"Color de lente negro","Marco negro","Diseño unisex"],img:"peach-2.png",mas:["peach-1.jpeg"]},
- {n:"REF HEXA | MARCO DORADO",p:25000,antes:40000,m:"d",f:[UV,"Color de lente negro","Marco dorado"],img:"hexa-1.png"},
+ {n:"REF HEXA | MARCO DORADO",p:20000,antes:40000,m:"d",f:[UV,"Color de lente negro","Marco dorado"],img:"hexa-1.png"},
  {n:"REF MALIBU | MARCO BLANCO",p:28000,antes:40000,m:"g",f:[UV,"Color de lente negro","Marco blanco","Diseño unisex"],t:"marco negro",img:"malibu-blanco.png",mas:["malibu-negro.png","malibu-2.jpeg"]}];
 
 // =====================================================================
