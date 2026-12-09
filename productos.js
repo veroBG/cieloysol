@@ -74,10 +74,10 @@ const P = [
 //  Para quitar un banner, bórralo o ponle // al inicio de la línea.
 // =====================================================================
 const BANNERS = [
- {tipo:"navidad", dibujo:"lentes", antetitulo:"Gracias por apoyar a los emprendedores en esta Navidad", titulo:"Feliz Navidad", texto:"y próspero 2027", boton:"Ver catálogo", filtro:"Todos"},
-  {img:"coleccion.webp", texto_lado:"izq", posicion:"62% 50%", posicionMovil:"58% 50%", antetitulo:"Sin género ni etiqueta", titulo:"Toda la colección", texto:"Lentes de sol y fiesta para cada estilo", boton:"Ver catálogo", filtro:"Todos"},
+ {tipo:"navidad", ilustracion:"santa.webp", antetitulo:"Gracias por apoyar a los emprendedores en esta Navidad", titulo:"Feliz Navidad", texto:"y próspero 2027"},
  {tipo:"navidad", dibujo:"regalo", antetitulo:"Regalos que brillan", titulo:"Nuevas referencias", texto:"Llegaron justo a tiempo para Navidad", boton:"Ver lo nuevo", filtro:"Nuevos"},
  {tipo:"navidad", dibujo:"etiqueta", antetitulo:"Descuentos navideños", titulo:"Hasta {max}% off", texto:"En referencias seleccionadas, hasta agotar existencias", boton:"Ver ofertas", filtro:"Ofertas"},
+ {img:"coleccion.webp", texto_lado:"izq", posicion:"62% 50%", posicionMovil:"58% 50%", antetitulo:"Sin género ni etiqueta", titulo:"Toda la colección", texto:"Lentes de sol y fiesta para cada estilo", boton:"Ver catálogo", filtro:"Todos"},
 // {img:"nuevas-referencias.webp", texto_lado:"centro", posicion:"50% 60%", posicionMovil:"40% 50%", antetitulo:"Cielo & Sol", titulo:"Nuevas referencias", boton:"Ver más", filtro:"Nuevos"},
 // {img:"descuentos-del-mes.webp", texto_lado:"der", posicion:"30% 50%", posicionMovil:"45% 50%", antetitulo:"Solo por este mes", titulo:"Descuentos del mes", boton:"Ver ofertas", filtro:"Ofertas"},
 ];
