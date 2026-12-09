@@ -6,7 +6,7 @@
 <title>Accesorios Cielo & Sol · Catálogo</title>
 <meta name="description" content="Lentes de sol y fiesta sin género ni etiqueta. Catálogo de Accesorios Cielo & Sol, Tuluá.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Playwrite+CO:wght@300;400&family=Old+Standard+TT:ital@0;1&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: boutique cálida y cuidada; cercana pero con aire de marca costosa
    IDEA: vitrina de óptica de lujo: papel crema, piezas flotando en luz suave
@@ -49,26 +49,82 @@ a{color:inherit}
 
 <style>
 .banners{position:relative;padding:0 max(5vw,16px) clamp(24px,3vw,36px);max-width:1320px;margin:0 auto}
-.carril{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:28px;box-shadow:0 30px 60px -40px #3b241780}
+.carril{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:28px;box-shadow:0 30px 60px -40px #3b241780;overscroll-behavior-x:contain}
 .carril::-webkit-scrollbar{display:none}
-.slide{flex:0 0 100%;scroll-snap-align:start;position:relative;aspect-ratio:16/7;overflow:hidden;display:grid;place-items:center;text-align:center;color:#fff;text-decoration:none}
-.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.02);transition:transform 7s ease-out}
-.slide.activo img{transform:scale(1.12)}
-.slide::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#3b241733 0%,#3b241722 45%,#3b241777 100%)}
-.slide .txt{position:relative;z-index:2;padding:20px;display:grid;justify-items:center;gap:6px}
-.slide small{font:600 13px Quicksand,sans-serif;letter-spacing:.06em;opacity:.95}
-.slide h2{font:400 clamp(44px,8vw,96px)/1 Parisienne,cursive;margin:0;text-shadow:0 2px 24px #3b241755}
-.slide .txt span{margin-top:14px;border:1.5px solid #fff;padding:10px 28px;font:600 14px Quicksand,sans-serif;border-radius:999px;transition:background .3s,color .3s}
-.slide:hover .txt span{background:#fff;color:var(--tierra)}
-.slide .txt>*{opacity:0;transform:translateY(14px);transition:opacity .8s,transform .8s}
+.slide{flex:0 0 100%;scroll-snap-align:start;position:relative;aspect-ratio:16/6.4;min-height:340px;overflow:hidden;display:flex;align-items:center;color:#fff;text-decoration:none}
+/* --- banners con foto --- */
+.slide>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%);transform:scale(1.03);transition:transform 8s ease-out}
+.slide.activo>img{transform:scale(1.1)}
+.slide.conFoto::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#2a180fcc 0%,#2a180f8c 32%,#2a180f00 62%)}
+.slide.conFoto.centro::before{background:radial-gradient(60% 75% at 50% 50%,#2a180f88 0%,#2a180f22 70%,#2a180f00 100%)}
+.slide.conFoto.der::before{background:linear-gradient(270deg,#2a180fcc 0%,#2a180f8c 32%,#2a180f00 62%)}
+.slide .txt{position:relative;z-index:2;padding:0 clamp(28px,6vw,80px);display:grid;justify-items:start;gap:8px;max-width:560px;text-align:left}
+.slide.centro{justify-content:center}.slide.centro .txt{justify-items:center;text-align:center;max-width:760px}
+.slide.der{justify-content:flex-end}
+.slide small{font:600 13px Quicksand,sans-serif;letter-spacing:.06em}
+.slide h2{font:400 clamp(46px,6.4vw,88px)/1 Parisienne,cursive;margin:0;text-shadow:0 2px 24px #2a180f66;text-wrap:balance}
+.slide p{margin:0;font:500 16px/1.45 Quicksand,sans-serif;max-width:40ch;opacity:.95}
+.slide .boton{margin-top:12px;border:1.5px solid currentColor;padding:11px 28px;font:600 14px Quicksand,sans-serif;border-radius:999px;transition:background .3s,color .3s}
+.slide.conFoto:hover .boton{background:#fff;color:var(--tierra)}
+.slide .txt>*{opacity:0;transform:translateY(16px);transition:opacity .8s,transform .8s}
 .slide.activo .txt>*{opacity:1;transform:none}
-.slide.activo .txt>:nth-child(2){transition-delay:.15s}.slide.activo .txt>:nth-child(3){transition-delay:.3s}
-.puntos{display:flex;gap:8px;justify-content:center;margin-top:14px}
-.puntos button{width:9px;height:9px;padding:0;border-radius:999px;border:0;background:var(--linea);cursor:pointer;transition:width .4s,background .4s}
-.puntos button[aria-current=true]{width:28px;background:var(--tierra)}
-.flecha{position:absolute;top:calc(50% - 30px);z-index:3;width:44px;height:44px;border-radius:50%;border:0;background:#fff8eecc;color:var(--tierra);font-size:20px;cursor:pointer;backdrop-filter:blur(6px)}
-.flecha.izq{left:calc(max(5vw,16px) + 14px)}.flecha.der{right:calc(max(5vw,16px) + 14px)}
-@media(max-width:600px){.slide{aspect-ratio:4/5;place-items:start center}.slide .txt{padding-top:34px}.flecha{display:none}.carril{border-radius:22px}}
+.slide.activo .txt>:nth-child(2){transition-delay:.12s}.slide.activo .txt>:nth-child(3){transition-delay:.24s}.slide.activo .txt>:nth-child(4){transition-delay:.36s}
+/* --- banners navideños (dibujados, sin foto) --- */
+.slide.nav{aspect-ratio:16/7;--rojo:#8a1414;--rosa:#d97a86;--papel:#ede6d6;background:var(--papel);color:var(--rojo);justify-content:center}
+.nav .franja{position:absolute;left:0;right:0;height:30px;z-index:1;background:repeating-linear-gradient(90deg,var(--rojo) 0 34px,var(--rosa) 34px 68px)}
+.nav .franja::after{content:"";position:absolute;left:0;right:0;height:17px;background:radial-gradient(circle at 17px 0,var(--rojo) 16px,transparent 17px) 0 0/68px 17px repeat-x,radial-gradient(circle at 51px 0,var(--rosa) 16px,transparent 17px) 0 0/68px 17px repeat-x}
+.nav .franja.arriba{top:0}.nav .franja.arriba::after{top:30px}
+.nav .franja.abajo{bottom:0;transform:scaleY(-1)}.nav .franja.abajo::after{top:30px}
+.nav .lado{position:absolute;top:0;bottom:0;width:16px;z-index:1;background:radial-gradient(circle at 0 50%,var(--rojo) 15px,transparent 16px) 0 0/16px 46px repeat-y}
+.nav .lado.izq{left:0}.nav .lado.der{right:0;transform:scaleX(-1)}
+.nav .marco{position:absolute;inset:62px 46px;border:5px dotted var(--rojo);border-radius:22px;z-index:1;opacity:.85;pointer-events:none}
+.nav .contenido{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:clamp(12px,3vw,40px);width:100%;max-width:1040px;padding:72px clamp(70px,8vw,110px)}
+.nav .txt{padding:0;max-width:none;justify-items:center;text-align:center}
+.nav small{font:400 clamp(15px,1.4vw,18px)/1.3 "Old Standard TT",serif;letter-spacing:0;max-width:30ch;text-wrap:balance}
+.nav h2{font:400 clamp(44px,5.4vw,78px)/1.1 "Playwrite CO",Parisienne,cursive;text-shadow:none;color:var(--rojo)}
+.nav p{font:400 clamp(17px,1.8vw,22px)/1.3 "Old Standard TT",serif;max-width:none}
+.nav .boton{background:var(--rojo);color:var(--papel);border-color:var(--rojo)}
+.nav:hover .boton{background:var(--rosa);border-color:var(--rosa);color:#fff}
+.nav .dibujo{width:100%;max-width:300px;justify-self:center;overflow:visible}
+.nav .dibujo .mueve{transform-origin:50% 60%;animation:mece 5s ease-in-out infinite}
+.nav .dibujo .brillo{transform-box:fill-box;transform-origin:center;animation:titila 2.4s ease-in-out infinite}
+.nav .dibujo .brillo:nth-of-type(2){animation-delay:.8s}.nav .dibujo .brillo:nth-of-type(3){animation-delay:1.6s}
+@keyframes mece{50%{transform:rotate(-3deg) translateY(-4px)}}
+@keyframes titila{50%{transform:scale(.4);opacity:.4}}
+/* --- controles --- */
+.puntos{display:flex;gap:4px;justify-content:center;margin-top:12px}
+.puntos button{width:30px;height:30px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.puntos button i{display:block;width:9px;height:9px;border-radius:999px;background:var(--linea);overflow:hidden;position:relative;transition:width .4s}
+.puntos button[aria-current=true] i{width:34px}
+.puntos button[aria-current=true] i::after{content:"";position:absolute;inset:0;background:var(--tierra);transform-origin:left;animation:llena var(--dur,6s) linear forwards}
+.banners.pausa .puntos button[aria-current=true] i::after{animation-play-state:paused}
+@keyframes llena{from{transform:scaleX(0)}}
+.flecha{position:absolute;top:calc(50% - 40px);z-index:3;width:46px;height:46px;border-radius:50%;border:0;background:#fff8eee6;color:var(--tierra);font-size:20px;cursor:pointer;box-shadow:0 6px 18px -8px #3b241766;opacity:0;transition:opacity .3s,transform .3s}
+.banners:hover .flecha,.flecha:focus-visible{opacity:1}
+.flecha:hover{transform:scale(1.08)}
+.flecha:focus{outline:none}.flecha:focus-visible{outline:2px solid var(--sol);outline-offset:3px}
+.flecha.izq{left:calc(max(5vw,16px) + 16px)}.flecha.der{right:calc(max(5vw,16px) + 16px)}
+@media(max-width:760px){
+  .carril{border-radius:22px}
+  .slide,.slide.nav{aspect-ratio:4/5;min-height:0;align-items:flex-end}
+  .slide.nav{align-items:center}
+  .slide>img{object-position:var(--posm,var(--pos,50% 50%))}
+  .slide.conFoto::before,.slide.conFoto.centro::before,.slide.conFoto.der::before{background:linear-gradient(0deg,#2a180fd9 0%,#2a180f99 30%,#2a180f00 58%)}
+  .slide.conFoto,.slide.conFoto.der{justify-content:center}
+  .slide.conFoto .txt{justify-items:center;text-align:center;padding:0 22px 30px}
+  .slide h2{font-size:clamp(42px,12vw,56px)}
+  .slide p{font-size:15px}
+  .nav .franja{height:20px;background-size:auto}.nav .franja::after{height:12px;background-size:44px 12px,44px 12px;background-image:radial-gradient(circle at 11px 0,var(--rojo) 11px,transparent 12px),radial-gradient(circle at 33px 0,var(--rosa) 11px,transparent 12px)}
+  .nav .franja{background:repeating-linear-gradient(90deg,var(--rojo) 0 22px,var(--rosa) 22px 44px)}
+  .nav .franja.arriba::after,.nav .franja.abajo::after{top:20px}
+  .nav .lado{width:11px;background:radial-gradient(circle at 0 50%,var(--rojo) 10px,transparent 11px) 0 0/11px 32px repeat-y}
+  .nav .marco{inset:44px 26px;border-width:4px}
+  .nav .contenido{grid-template-columns:minmax(0,1fr);padding:56px 40px;gap:4px;align-self:center}
+  .nav .dibujo{max-width:170px;order:-1}
+  .nav small{font-size:15px}
+  .nav h2{font-size:clamp(40px,11.5vw,54px)}
+  .flecha{display:none}
+}
 </style>
 <section class="banners" id="banners" aria-label="Destacados">
   <div class="carril" id="carril"></div>
@@ -342,21 +398,56 @@ document.getElementById("compartir").addEventListener("click", async e => {
 });
 // ---- Banners ----
 const carril = document.getElementById("carril"), puntos = document.getElementById("puntos");
-carril.innerHTML = BANNERS.map((b,i)=>`<a class="slide${i?"":" activo"}" href="#catalogo" data-filtro="${esc(b.filtro||"Todos")}">
-  <img src="banners/${esc(b.img)}" alt="" ${i?'loading="lazy"':''}>
-  <div class="txt"><small>${esc(b.antetitulo||"")}</small><h2>${esc(b.titulo)}</h2><span>${esc(b.boton||"Ver más")}</span></div></a>`).join("");
-puntos.innerHTML = BANNERS.map((b,i)=>`<button type="button" aria-label="Banner ${i+1}" aria-current="${!i}"></button>`).join("");
+const maxDesc = Math.max(0, ...P.filter(x=>x.antes&&!x.agotado).map(x=>Math.round((1-x.p/x.antes)*100)));
+const texto = s => esc(String(s||"").replace("{max}", maxDesc));
+const DIBUJOS = {
+ lentes:`<svg class="dibujo" viewBox="0 0 320 250" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <g class="mueve"><path d="M18 118l32-6M302 118l-32-6"/><path d="M50 112c4-14 18-20 40-20h34c22 0 30 12 28 30-3 30-24 48-54 48-34 0-52-24-48-58z" fill="#fff8" /><path d="M270 112c-4-14-18-20-40-20h-34c-22 0-30 12-28 30 3 30 24 48 54 48 34 0 52-24 48-58z" fill="#fff8"/><path d="M150 116c6-8 14-8 20 0"/><path d="M72 120c6-10 16-14 26-14M192 120c6-10 16-14 26-14" stroke-width="3" opacity=".5"/>
+  <path d="M196 92c4-46 34-72 82-62-12 18-12 40-6 62z" fill="var(--rosa)"/><rect x="186" y="84" width="104" height="20" rx="10" fill="var(--papel)"/><circle cx="282" cy="28" r="13" fill="var(--papel)"/></g>
+  <path class="brillo" d="M40 40l5 13 13 5-13 5-5 13-5-13-13-5 13-5z" fill="currentColor" stroke="none"/><path class="brillo" d="M300 190l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="var(--rosa)" stroke="none"/><path class="brillo" d="M120 210l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="currentColor" stroke="none"/></svg>`,
+ regalo:`<svg class="dibujo" viewBox="0 0 320 250" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <g class="mueve"><rect x="74" y="110" width="172" height="118" rx="10" fill="#fff8"/><rect x="62" y="84" width="196" height="34" rx="9" fill="var(--rosa)"/><path d="M160 84v144"/><path d="M160 84c-18-34-62-40-58-12 3 18 40 14 58 12zM160 84c18-34 62-40 58-12-3 18-40 14-58 12z" fill="var(--papel)"/>
+  <path d="M96 170c4-8 12-12 22-12h14c10 0 14 6 13 14-2 14-12 22-26 22-16 0-25-10-23-24zM224 170c-4-8-12-12-22-12h-14c-10 0-14 6-13 14 2 14 12 22 26 22 16 0 25-10 23-24zM145 168c5-5 10-5 15 0" stroke-width="3.5"/></g>
+  <path class="brillo" d="M44 60l5 13 13 5-13 5-5 13-5-13-13-5 13-5z" fill="currentColor" stroke="none"/><path class="brillo" d="M286 60l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="var(--rosa)" stroke="none"/><path class="brillo" d="M280 200l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="currentColor" stroke="none"/></svg>`,
+ etiqueta:(t)=>`<svg class="dibujo" viewBox="0 0 320 250" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <g class="mueve"><path d="M110 30c-30 10-40 40-20 58" stroke-width="3"/><path d="M90 70l120-20 60 60-40 110-130 18-40-68z" fill="var(--papel)"/><path d="M90 70l120-20 60 60-40 110-130 18-40-68z" fill="#fff8"/><circle cx="104" cy="92" r="9" fill="var(--papel)"/>
+  <text x="168" y="168" text-anchor="middle" font-family="Old Standard TT,serif" font-size="58" fill="currentColor" stroke="none" transform="rotate(-9 168 150)">${t}</text></g>
+  <path class="brillo" d="M270 34l5 13 13 5-13 5-5 13-5-13-13-5 13-5z" fill="var(--rosa)" stroke="none"/><path class="brillo" d="M40 190l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="currentColor" stroke="none"/><path class="brillo" d="M296 200l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="currentColor" stroke="none"/></svg>`
+};
+const bloque = b => `${b.antetitulo?`<small>${texto(b.antetitulo)}</small>`:""}<h2>${texto(b.titulo)}</h2>${b.texto?`<p>${texto(b.texto)}</p>`:""}<span class="boton">${texto(b.boton||"Ver más")}</span>`;
+carril.innerHTML = BANNERS.map((b,i)=>{
+  const comun = `href="#catalogo" data-filtro="${esc(b.filtro||"Todos")}" aria-label="${texto(b.titulo)}"`;
+  if(b.tipo==="navidad"){
+    const d = b.dibujo==="etiqueta" ? DIBUJOS.etiqueta(maxDesc?`-${maxDesc}%`:"%") : (DIBUJOS[b.dibujo]||DIBUJOS.lentes);
+    return `<a class="slide nav${i?"":" activo"}" ${comun}><span class="franja arriba"></span><span class="franja abajo"></span><span class="lado izq"></span><span class="lado der"></span><span class="marco"></span>
+      <div class="contenido"><div class="txt">${bloque(b)}</div>${d}</div></a>`;
+  }
+  const pos = `--pos:${esc(b.posicion||"50% 50%")};--posm:${esc(b.posicionMovil||b.posicion||"50% 50%")}`;
+  return `<a class="slide conFoto ${esc(b.texto_lado||"izq")}${i?"":" activo"}" ${comun} style="${pos}">
+    <picture>${b.imgMovil?`<source media="(max-width:760px)" srcset="banners/${esc(b.imgMovil)}">`:""}</picture>
+    <img src="banners/${esc(b.img)}" alt="" ${i?'loading="lazy"':''}>
+    <div class="txt">${bloque(b)}</div></a>`;
+}).join("");
+// imagen distinta para celular (si existe)
+carril.querySelectorAll("a.slide.conFoto").forEach((a,k)=>{ const pic=a.querySelector("picture"), img=a.querySelector("img"); if(pic.children.length){ pic.appendChild(img); pic.style.cssText="position:absolute;inset:0"; } else pic.remove(); });
+puntos.innerHTML = BANNERS.map((b,i)=>`<button type="button" aria-label="Banner ${i+1}" aria-current="${!i}"><i></i></button>`).join("");
 const slides = [...carril.children], dots = [...puntos.children];
 let actual = 0, auto;
 const ir = i => { actual = (i + slides.length) % slides.length; carril.scrollTo({left: carril.clientWidth*actual, behavior:"smooth"}); };
 const marcar = () => { const i = Math.round(carril.scrollLeft / carril.clientWidth); actual = i;
-  slides.forEach((s,k)=>s.classList.toggle("activo",k===i)); dots.forEach((d,k)=>d.setAttribute("aria-current",k===i)); };
+  slides.forEach((s,k)=>s.classList.toggle("activo",k===i)); dots.forEach((d,k)=>d.setAttribute("aria-current",k===i)); if(i!==marcar._u){ marcar._u=i; reiniciar(); } };
 carril.addEventListener("scroll", () => { clearTimeout(carril._t); carril._t = setTimeout(marcar, 80); });
-const reiniciar = () => { clearInterval(auto); if(slides.length>1) auto = setInterval(()=>ir(actual+1), 6000); };
+const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const seccion = document.getElementById("banners");
+const reiniciar = () => { clearInterval(auto); dots.forEach(d=>{ const i=d.querySelector("i"); i.style.animation="none"; i.offsetWidth; i.style.animation=""; });
+  if(slides.length>1 && !quieto) auto = setInterval(()=>{ if(!seccion.classList.contains("pausa")) ir(actual+1); }, 6000); };
+seccion.addEventListener("mouseenter", ()=>seccion.classList.add("pausa"));
+seccion.addEventListener("mouseleave", ()=>seccion.classList.remove("pausa"));
+document.addEventListener("keydown", e=>{ if(vista.classList.contains("abierto")) return; const r=seccion.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight) return;
+  if(e.key==="ArrowLeft"){ ir(actual-1); reiniciar(); } if(e.key==="ArrowRight"){ ir(actual+1); reiniciar(); } });
 dots.forEach((d,i)=>d.addEventListener("click",()=>{ ir(i); reiniciar(); }));
 document.querySelector(".flecha.izq").addEventListener("click",()=>{ ir(actual-1); reiniciar(); });
 document.querySelector(".flecha.der").addEventListener("click",()=>{ ir(actual+1); reiniciar(); });
-carril.addEventListener("pointerdown", reiniciar);
 slides.forEach(s=>s.addEventListener("click", e=>{
   e.preventDefault();
   const i = FILTROS.findIndex(f=>f[0]===s.dataset.filtro);
