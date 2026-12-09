@@ -26,7 +26,7 @@ const P = [
  {n:"REF OPAL | NEGRO DEGRADÉ",p:45000,m:"d",nuevo:1,f:[UV,"Color de lente negro con degradado","Marco dorado"],t:"lente café degradé",img:"opal-negro-degrade.webp",beacons:"b3eeeba8-68af-41d4-995a-d0617c9b9348__store__product-image__6f0d41de-c3a2-45f4-9fbf-d74f1799e6a4__68d621ee-3082-4942-9baf-dc83c335db34.webp"},
  {n:"REF MIU MIU DELUXE",p:45000,m:"d",nuevo:1,d:"Referencia de moda inspirada en los famosos lentes de sol de la marca MIU MIU.",f:[UV,"Color de lente transparente","Marco delgado"],img:"miu-miu-deluxe.png",mas:["miu-miu-deluxe-1.png"]},
  {n:"REF JUICY | MARCO NEGRO",p:40000,m:"g",nuevo:1,f:[UV,"Color de lente negro","Marco negro"],t:"marco animal print",img:"juicy-1.png",mas:["juicy.jpeg"]},
- {n:"REF JUICY | ANIMAL PRINT",p:40000,m:"g",nuevo:1,agotado:1,f:[UV,"Color de lente negro","Marco animal print"],t:"marco negro",img:"juicy-3.png",mas:["juicy-2.png"]},
+ {n:"REF JUICY | ANIMAL PRINT",p:40000,m:"g",nuevo:1,agotado:1,f:[UV,"Color de lente negro","Marco animal print"],t:"marco negro",img:"juicy-2.png"},
  {n:"REF LUNA | L. NEGRO",p:38000,m:"g",agotado:1,d:"Vuelve pronto ♡",f:[UV,"Color de lente negro","Marco negro"],t:"lente naranja y marco borgoña",img:"luna-negro.png",mas:["luna-negro-2.png"]},
  {n:"REF LUNA | L. NARANJA",p:38000,m:"g",c:1,agotado:1,d:"Vuelve pronto ♡",f:[UV,"Color de lente naranja","Marco negro"],t:"lente negro y marco borgoña",img:"luna-naranja.png",mas:["luna-naranja-2.png"]},
  {n:"REF LUNA | MARCO BORGOÑA",p:38000,m:"g",c:1,agotado:1,d:"Vuelve pronto ♡",f:[UV,"Color de lente borgoña","Marco borgoña"],t:"lente negro y lente naranja",img:"luna-borgona.png",mas:["luna-borgona-1.jpeg","luna-borgona-2.jpeg"]},
