@@ -55,13 +55,29 @@ const P = [
  {n:"REF MALIBU | MARCO BLANCO",p:28000,antes:40000,m:"g",f:[UV,"Color de lente negro","Marco blanco","Diseño unisex"],t:"marco negro",img:"malibu-blanco.png",mas:["malibu-negro.png","malibu-2.jpeg"]}];
 
 // =====================================================================
-//  BANNERS (carrusel de arriba). Las fotos van en la carpeta banners/
-//  antetitulo = texto pequeño · titulo = texto grande · boton = texto del botón
-//  filtro = qué muestra el botón: "Todos", "Nuevos", "Marcos delgados",
-//           "Marcos gruesos", "Lente de color" u "Ofertas"
+//  BANNERS (carrusel de arriba)
+//
+//  Hay dos tipos:
+//  1) tipo:"navidad" → banner dibujado con el estilo de tu tarjeta navideña.
+//     No necesita foto. dibujo: "lentes", "regalo" o "etiqueta".
+//  2) Con foto (sin tipo) → la foto va en la carpeta banners/
+//     texto_lado: "izq", "centro" o "der" (dónde va el texto en computador)
+//     posicion: qué parte de la foto se ve, ej "70% 50%" (horizontal vertical)
+//     posicionMovil: lo mismo pero en celular (la foto se recorta vertical)
+//     imgMovil: (opcional) otra foto, vertical, solo para celular
+//
+//  antetitulo = texto pequeño · titulo = texto grande · texto = frase corta (opcional)
+//  boton = texto del botón · filtro = "Todos", "Nuevos", "Marcos delgados",
+//          "Marcos gruesos", "Lente de color" u "Ofertas"
+//  {max} se reemplaza solo por el mayor descuento activo (ej. 50)
+//
+//  Para quitar un banner, bórralo o ponle // al inicio de la línea.
 // =====================================================================
 const BANNERS = [
- {img:"nuevas-referencias.webp", antetitulo:"Cielo & Sol · Diciembre 2026", titulo:"Nuevas referencias", boton:"Ver más", filtro:"Nuevos"},
- {img:"descuentos-del-mes.webp", antetitulo:"Solo por este mes", titulo:"Descuentos del mes", boton:"Ver ofertas", filtro:"Ofertas"},
- {img:"coleccion.webp", antetitulo:"Sin género ni etiqueta", titulo:"Toda la colección", boton:"Ver catálogo", filtro:"Todos"}
+ {tipo:"navidad", dibujo:"lentes", antetitulo:"Gracias por apoyar a los emprendedores en esta Navidad", titulo:"Feliz Navidad", texto:"y próspero 2027", boton:"Ver catálogo", filtro:"Todos"},
+  {img:"coleccion.webp", texto_lado:"izq", posicion:"62% 50%", posicionMovil:"58% 50%", antetitulo:"Sin género ni etiqueta", titulo:"Toda la colección", texto:"Lentes de sol y fiesta para cada estilo", boton:"Ver catálogo", filtro:"Todos"},
+ {tipo:"navidad", dibujo:"regalo", antetitulo:"Regalos que brillan", titulo:"Nuevas referencias", texto:"Llegaron justo a tiempo para Navidad", boton:"Ver lo nuevo", filtro:"Nuevos"},
+ {tipo:"navidad", dibujo:"etiqueta", antetitulo:"Descuentos navideños", titulo:"Hasta {max}% off", texto:"En referencias seleccionadas, hasta agotar existencias", boton:"Ver ofertas", filtro:"Ofertas"},
+// {img:"nuevas-referencias.webp", texto_lado:"centro", posicion:"50% 60%", posicionMovil:"40% 50%", antetitulo:"Cielo & Sol", titulo:"Nuevas referencias", boton:"Ver más", filtro:"Nuevos"},
+// {img:"descuentos-del-mes.webp", texto_lado:"der", posicion:"30% 50%", posicionMovil:"45% 50%", antetitulo:"Solo por este mes", titulo:"Descuentos del mes", boton:"Ver ofertas", filtro:"Ofertas"},
 ];
