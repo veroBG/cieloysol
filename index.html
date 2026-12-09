@@ -70,7 +70,7 @@ a{color:inherit}
 .slide.activo .txt>*{opacity:1;transform:none}
 .slide.activo .txt>:nth-child(2){transition-delay:.12s}.slide.activo .txt>:nth-child(3){transition-delay:.24s}.slide.activo .txt>:nth-child(4){transition-delay:.36s}
 /* --- banners navideños (dibujados, sin foto) --- */
-.slide.nav{aspect-ratio:16/7;--rojo:#8a1414;--rosa:#d97a86;--papel:#ede6d6;background:var(--papel);color:var(--rojo);justify-content:center}
+.slide.nav{aspect-ratio:auto;min-height:480px;--rojo:#8a1414;--rosa:#d97a86;--papel:#ede6d6;background:var(--papel);color:var(--rojo);justify-content:center}
 .nav .franja{position:absolute;left:0;right:0;height:30px;z-index:1;background:repeating-linear-gradient(90deg,var(--rojo) 0 34px,var(--rosa) 34px 68px)}
 .nav .franja::after{content:"";position:absolute;left:0;right:0;height:17px;background:radial-gradient(circle at 17px 0,var(--rojo) 16px,transparent 17px) 0 0/68px 17px repeat-x,radial-gradient(circle at 51px 0,var(--rosa) 16px,transparent 17px) 0 0/68px 17px repeat-x}
 .nav .franja.arriba{top:0}.nav .franja.arriba::after{top:30px}
@@ -81,11 +81,12 @@ a{color:inherit}
 .nav .contenido{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:clamp(12px,3vw,40px);width:100%;max-width:1040px;padding:72px clamp(70px,8vw,110px)}
 .nav .txt{padding:0;max-width:none;justify-items:center;text-align:center}
 .nav small{font:400 clamp(15px,1.4vw,18px)/1.3 "Old Standard TT",serif;letter-spacing:0;max-width:30ch;text-wrap:balance}
-.nav h2{font:400 clamp(44px,5.4vw,78px)/1.1 "Playwrite CO",Parisienne,cursive;text-shadow:none;color:var(--rojo)}
-.nav p{font:400 clamp(17px,1.8vw,22px)/1.3 "Old Standard TT",serif;max-width:none}
+.nav h2{font:400 clamp(40px,4.4vw,64px)/1.38 "Playwrite CO",Parisienne,cursive;padding-bottom:.12em;text-shadow:none;color:var(--rojo)}
+.nav p{font:400 clamp(17px,1.6vw,21px)/1.35 "Old Standard TT",serif;max-width:none;position:relative;margin-top:2px}
 .nav .boton{background:var(--rojo);color:var(--papel);border-color:var(--rojo)}
 .nav:hover .boton{background:var(--rosa);border-color:var(--rosa);color:#fff}
 .nav .dibujo{width:100%;max-width:300px;justify-self:center;overflow:visible}
+.nav .dibujo.ilus{width:auto;max-width:100%;max-height:340px;filter:drop-shadow(0 0 .4px var(--rojo));animation:mece 5s ease-in-out infinite;transform-origin:50% 90%}
 .nav .dibujo .mueve{transform-origin:50% 60%;animation:mece 5s ease-in-out infinite}
 .nav .dibujo .brillo{transform-box:fill-box;transform-origin:center;animation:titila 2.4s ease-in-out infinite}
 .nav .dibujo .brillo:nth-of-type(2){animation-delay:.8s}.nav .dibujo .brillo:nth-of-type(3){animation-delay:1.6s}
@@ -106,8 +107,8 @@ a{color:inherit}
 .flecha.izq{left:calc(max(5vw,16px) + 16px)}.flecha.der{right:calc(max(5vw,16px) + 16px)}
 @media(max-width:760px){
   .carril{border-radius:22px}
-  .slide,.slide.nav{aspect-ratio:4/5;min-height:0;align-items:flex-end}
-  .slide.nav{align-items:center}
+  .slide{aspect-ratio:4/5;min-height:0;align-items:flex-end}
+  .slide.nav{aspect-ratio:auto;min-height:0;align-items:center}
   .slide>img{object-position:var(--posm,var(--pos,50% 50%))}
   .slide.conFoto::before,.slide.conFoto.centro::before,.slide.conFoto.der::before{background:linear-gradient(0deg,#2a180fd9 0%,#2a180f99 30%,#2a180f00 58%)}
   .slide.conFoto,.slide.conFoto.der{justify-content:center}
@@ -119,10 +120,11 @@ a{color:inherit}
   .nav .franja.arriba::after,.nav .franja.abajo::after{top:20px}
   .nav .lado{width:11px;background:radial-gradient(circle at 0 50%,var(--rojo) 10px,transparent 11px) 0 0/11px 32px repeat-y}
   .nav .marco{inset:44px 26px;border-width:4px}
-  .nav .contenido{grid-template-columns:minmax(0,1fr);padding:56px 40px;gap:4px;align-self:center}
+  .nav .contenido{grid-template-columns:minmax(0,1fr);padding:62px 38px 66px;gap:6px;align-self:center}
   .nav .dibujo{max-width:170px;order:-1}
   .nav small{font-size:15px}
-  .nav h2{font-size:clamp(40px,11.5vw,54px)}
+  .nav h2{font-size:clamp(34px,9.6vw,46px)}
+  .nav .dibujo.ilus{max-height:140px}
   .flecha{display:none}
 }
 </style>
@@ -264,6 +266,7 @@ footer a{color:var(--crema)}
   <p class="lem">Lentes de sol y fiesta, sin género ni etiqueta</p>
   <p>🚚 Envíos nacionales · 🏍️ Domicilios en Tuluá por $2.000 · 📲 Pedidos por Instagram</p>
   <p class="contacto">📍 Tuluá, Valle del Cauca · ✉️ <a href="mailto:cieloysolaccesorios@gmail.com">cieloysolaccesorios@gmail.com</a> · <a href="https://instagram.com/cieloysol_accesorios" target="_blank" rel="noopener">Instagram @cieloysol_accesorios</a> · Facebook: CIELO Y SOL accesorios</p>
+  <p>Precios en pesos colombianos (COP)</p>
 </footer>
 
 <script src="productos.js"></script>
@@ -417,7 +420,7 @@ const bloque = b => `${b.antetitulo?`<small>${texto(b.antetitulo)}</small>`:""}<
 carril.innerHTML = BANNERS.map((b,i)=>{
   const comun = `href="#catalogo" data-filtro="${esc(b.filtro||"Todos")}" aria-label="${texto(b.titulo)}"`;
   if(b.tipo==="navidad"){
-    const d = b.dibujo==="etiqueta" ? DIBUJOS.etiqueta(maxDesc?`-${maxDesc}%`:"%") : (DIBUJOS[b.dibujo]||DIBUJOS.lentes);
+    const d = b.ilustracion ? `<img class="dibujo ilus" src="banners/${esc(b.ilustracion)}" alt="">` : b.dibujo==="etiqueta" ? DIBUJOS.etiqueta(maxDesc?`-${maxDesc}%`:"%") : (DIBUJOS[b.dibujo]||DIBUJOS.lentes);
     return `<a class="slide nav${i?"":" activo"}" ${comun}><span class="franja arriba"></span><span class="franja abajo"></span><span class="lado izq"></span><span class="lado der"></span><span class="marco"></span>
       <div class="contenido"><div class="txt">${bloque(b)}</div>${d}</div></a>`;
   }
