@@ -42,7 +42,7 @@ const P = [
  {n:"REF LEMON | MARCO DORADO",p:40000,m:"d",f:[UV,"Color de lente negro","Marco dorado"],t:"marco plateado",img:"lemon-dorado.webp",mas:["lemon-2.jpeg"],beacons:"355b0b93-bb96-42b9-9857-22073c46c7ee__store__product-image__0829e135-649d-4b87-b67f-bad72de04b9f__9f27063d-b7e5-4436-bc74-ecd97132a04c.webp"},
  {n:"REF CORAL | VERDE OLIVA",p:40000,m:"g",c:1,f:[UV,"Color de lente verde oscuro","Marco verde oliva"],t:"lente azul y negro",img:"coral-2.png",mas:["coral-1.png"]},
  {n:"REF CORAL | ANIMAL PRINT",p:40000,m:"g",c:1,f:[UV,"Color de lente azul","Marco animal print"],t:"lente negro y verde oscuro",img:"coral-3.png",mas:["coral-4.png","coral-6.jpeg"]},
- {n:"REF CORAL | NEGRA",p:40000,m:"g",f:[UV,"Color de lente azul","Marco negro"],t:"lente azul y verde oliva",img:"coral-5.png",mas:["coral-7.jpeg"]},
+ {n:"REF CORAL | NEGRA",p:40000,m:"g",f:[UV,"Color de lente negro","Marco negro"],t:"lente azul y verde oliva",img:"coral-5.png",mas:["coral-7.jpeg"]},
  {n:"REF PALMA | L. AMARILLO",p:40000,m:"g",c:1,f:[UV,"Color de lente amarillo","Marco negro"],img:"palma-1.png",mas:["palma-2.png","palma-3.png"]},
  {n:"REF OVAL | MARCO DORADO",p:40000,m:"d",f:[UV,"Color de lente café","Marco dorado","Diseño unisex"],t:"marco plateado",img:"oval-dorado.webp",beacons:"72b6d235-a5e9-4bbf-b160-35e9ea04e7b7__store__product-image__b040a2fc-f15d-43f6-8c53-65536a7bb100__6c2cc842-7ddf-457b-9bce-8d6d4901c1d8.webp"},
  {n:"REF OVAL | MARCO PLATEADO",p:40000,m:"d",f:[UV,"Color de lente café","Marco plateado","Diseño unisex"],t:"marco dorado",img:"oval-plateado.webp",beacons:"3a603081-d5ed-4760-96b3-4e5aef1e9e89__store__product-image__c9a0677e-f8fd-45a4-9274-e2ff38b00a91__45c5c3ba-01bc-435e-8cc9-bc0b3dacaeb4.webp"},
