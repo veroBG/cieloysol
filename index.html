@@ -411,7 +411,7 @@ const DIBUJOS = {
   <text x="168" y="168" text-anchor="middle" font-family="Old Standard TT,serif" font-size="58" fill="currentColor" stroke="none" transform="rotate(-9 168 150)">${t}</text></g>
   <path class="brillo" d="M270 34l5 13 13 5-13 5-5 13-5-13-13-5 13-5z" fill="var(--rosa)" stroke="none"/><path class="brillo" d="M40 190l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="currentColor" stroke="none"/><path class="brillo" d="M296 200l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="currentColor" stroke="none"/></svg>`
 };
-const bloque = b => `${b.antetitulo?`<small>${texto(b.antetitulo)}</small>`:""}<h2>${texto(b.titulo)}</h2>${b.texto?`<p>${texto(b.texto)}</p>`:""}<span class="boton">${texto(b.boton||"Ver más")}</span>`;
+const bloque = b => `${b.antetitulo?`<small>${texto(b.antetitulo)}</small>`:""}<h2>${texto(b.titulo)}</h2>${b.texto?`<p>${texto(b.texto)}</p>`:""}${b.boton?`<span class="boton">${texto(b.boton)}</span>`:""}`;
 carril.innerHTML = BANNERS.map((b,i)=>{
   const comun = `href="#catalogo" data-filtro="${esc(b.filtro||"Todos")}" aria-label="${texto(b.titulo)}"`;
   if(b.tipo==="navidad"){
