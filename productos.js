@@ -20,7 +20,6 @@ const CDN = "https://cdn.beacons.ai/user_content/ktJp14XTmAdpHGMjZVRcOm4EcEQ2/re
 const UV = "Lentes con protección UV";
 // m: "d" = marco delgado, "g" = marco grueso · c: 1 = lente de color · nuevo: 1 · antes: precio anterior (oferta)
 const P = [
- {n:"REF THUNDER | L. NEGRO",p:40000,m:"g",nuevo:1,f:[UV,"Color de lente negro","Marco negro"],t:"lente borgoña",img:"trueno-2.png"},
  {n:"REF THUNDER | L. BORGOÑA",p:40000,m:"g",c:1,nuevo:1,f:[UV,"Color de lente borgoña","Marco negro"],t:"lente negro",img:"trueno.png",mas:["trueno-1.jpeg"]},
  {n:"REF TRUENO | MARCO NEGRO",p:40000,m:"g",nuevo:1,c:1,f:[UV,"Color de lente azul","Marco negro"],img:"thunder.png"},
  {n:"REF MIU MIU DELUXE",p:45000,m:"d",d:"Referencia de moda inspirada en los famosos lentes de sol de la marca MIU MIU.",f:[UV,"Color de lente transparente","Marco delgado"],img:"miu-miu-deluxe.png",mas:["miu-miu-deluxe-1.png"]},
@@ -33,9 +32,14 @@ const P = [
  {n:"REF RIRI | L. NEGRO",p:40000,m:"d",f:[UV,"Color de lente negro","Marco dorado","Diseño unisex"],t:"lente café",img:"riri-negro.webp",beacons:"92b20fa6-d9b4-4fa6-9cc3-1ed6b33ef0ca__store__product-image__3a336e85-dd14-4d7f-a60b-81c6ad6bb095__16f82505-dde6-4064-a025-f87bd2f8026d.webp"},
  {n:"REF OPAL | NEGRO DEGRADÉ",p:45000,m:"d",f:[UV,"Color de lente negro con degradado","Marco dorado"],t:"lente café degradé",img:"opal-negro-degrade.webp",beacons:"b3eeeba8-68af-41d4-995a-d0617c9b9348__store__product-image__6f0d41de-c3a2-45f4-9fbf-d74f1799e6a4__68d621ee-3082-4942-9baf-dc83c335db34.webp"},
  {n:"REF LEMON | MARCO DORADO",p:40000,m:"d",f:[UV,"Color de lente negro","Marco dorado"],t:"marco plateado",img:"lemon-dorado.webp",beacons:"355b0b93-bb96-42b9-9857-22073c46c7ee__store__product-image__0829e135-649d-4b87-b67f-bad72de04b9f__9f27063d-b7e5-4436-bc74-ecd97132a04c.webp"},
+ {n:"REF CORAL | L. OSCURO",p:40000,m:"g",f:[UV,"Color de lente verde oscuro","Marco verde esmeralda"],t:"lente azul y negro",img:"coral-2.png",mas:["coral-1.png"]},
+ {n:"REF CORAL | L. NEGRO",p:40000,m:"g",f:[UV,"Color de lente azul","Marco animal print"],t:"lente negro y verde oscuro",img:"coral-3.png",mas:["coral-4.png","coral-6.jpeg"]},
+ {n:"REF CORAL | L. NEGRO",p:40000,m:"g",f:[UV,"Color de lente azul","Marco negro"],t:"lente azul y verde oscuro",img:"coral-5.png",mas:["coral-7.jpeg"]},
+ {n:"REF PALMA | L. AMARILLO",p:40000,m:"g",f:[UV,"Color de lente amarillo","Marco negro"],img:"palma-1.png",mas:["palma-2.png",["palma-3.png"]},
  {n:"REF OVAL | MARCO DORADO",p:40000,m:"d",f:[UV,"Color de lente café","Marco dorado","Diseño unisex"],t:"marco plateado",img:"oval-dorado.webp",beacons:"72b6d235-a5e9-4bbf-b160-35e9ea04e7b7__store__product-image__b040a2fc-f15d-43f6-8c53-65536a7bb100__6c2cc842-7ddf-457b-9bce-8d6d4901c1d8.webp"},
  {n:"REF OVAL | MARCO PLATEADO",p:40000,m:"d",f:[UV,"Color de lente café","Marco plateado","Diseño unisex"],t:"marco dorado",img:"oval-plateado.webp",beacons:"3a603081-d5ed-4760-96b3-4e5aef1e9e89__store__product-image__c9a0677e-f8fd-45a4-9274-e2ff38b00a91__45c5c3ba-01bc-435e-8cc9-bc0b3dacaeb4.webp"},
  {n:"REF MALIBU | MARCO BLANCO",p:28000,antes:40000,m:"g",f:[UV,"Color de lente negro","Marco blanco","Diseño unisex"],t:"marco negro",img:"malibu-blanco.png",mas:["malibu-negro.png"]},];
+
 
 // =====================================================================
 //  BANNERS (carrusel de arriba). Las fotos van en la carpeta banners/
