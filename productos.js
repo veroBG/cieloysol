@@ -22,9 +22,9 @@ const UV = "Lentes con protección UV";
 const P = [
  {n:"REF THUNDER | L. BORGOÑA",p:32000,antes:40000,m:"g",c:1,nuevo:1,f:[UV,"Color de lente borgoña","Marco negro"],t:"lente negro",img:"trueno.png",mas:["trueno-1.jpeg"]},
  {n:"REF THUNDER | L. NEGRO",p:40000,m:"g",nuevo:1,agotado:1,f:[UV,"Color de lente negro","Marco negro"],t:"lente borgoña",img:"trueno-2.png"},
- {n:"REF TRUENO | MARCO NEGRO",p:32000,antes:40000,m:"g",nuevo:1,c:1,f:[UV,"Color de lente azul","Marco negro"],img:"thunder.png"},
+ {n:"REF TRUENO | MARCO NEGRO",p:32000,antes:40000,m:"g",nuevo:1,c:1,f:[UV,"Color de lente azul","Marco negro"],img:"thunder.png",mas:["trueno-azul.jpeg"]},
  {n:"REF OPAL | NEGRO DEGRADÉ",p:36000,antes:45000,m:"d",nuevo:1,f:[UV,"Color de lente negro con degradado","Marco dorado"],t:"lente café degradé",img:"opal-negro-degrade.webp",beacons:"b3eeeba8-68af-41d4-995a-d0617c9b9348__store__product-image__6f0d41de-c3a2-45f4-9fbf-d74f1799e6a4__68d621ee-3082-4942-9baf-dc83c335db34.webp"},
- {n:"REF MIU MIU DELUXE",p:36000,antes:45000,m:"d",nuevo:1,d:"Referencia de moda inspirada en los famosos lentes de sol de la marca MIU MIU.",f:[UV,"Color de lente transparente","Marco delgado"],img:"miu-miu-deluxe.png",mas:["miu-miu-deluxe-1.png"]},
+ {n:"REF MIU MIU DELUXE",p:38000,antes:45000,m:"d",nuevo:1,d:"Referencia de moda inspirada en los famosos lentes de sol de la marca MIU MIU.",f:[UV,"Color de lente transparente","Marco delgado"],img:"miu-miu-deluxe.png",mas:["miu-miu-deluxe-1.png"]},
  {n:"REF JUICY | MARCO NEGRO",p:32000,antes:40000,m:"g",nuevo:1,f:[UV,"Color de lente negro","Marco negro"],t:"marco animal print",img:"juicy-1.png",mas:["juicy.jpeg"]},
  {n:"REF JUICY | ANIMAL PRINT",p:40000,m:"g",nuevo:1,agotado:1,f:[UV,"Color de lente negro","Marco animal print"],t:"marco negro",img:"juicy-2.png"},
  {n:"REF LUNA | L. NEGRO",p:38000,m:"g",agotado:1,d:"Vuelve pronto ♡",f:[UV,"Color de lente negro","Marco negro"],t:"lente naranja y lente vinotinto",img:"luna-negro.png",mas:["luna-negro-2.png"]},
@@ -44,15 +44,17 @@ const P = [
  {n:"REF CORAL | ANIMAL PRINT",p:40000,m:"g",agotado:1,c:1,d:"Vuelve pronto ♡",f:[UV,"Color de lente azul","Marco animal print"],t:"lente negro y verde oscuro",img:"coral-3.png",mas:["coral-4.png","coral-6.jpeg"]},
  {n:"REF CORAL | NEGRA",p:32000,antes:40000,m:"g",f:[UV,"Color de lente negro","Marco negro"],t:"lente azul y verde oliva",img:"coral-5.png",mas:["coral-7.jpeg"]},
  {n:"REF PALMA | L. AMARILLO",p:32000,antes:40000,m:"g",c:1,f:[UV,"Color de lente amarillo","Marco negro"],img:"palma-1.png",mas:["palma-2.png","palma-3.png"]},
- {n:"REF OVAL | MARCO DORADO",p:32000,antes:40000,m:"d",f:[UV,"Color de lente café","Marco dorado","Diseño unisex"],t:"marco plateado",img:"oval-dorado.webp",beacons:"72b6d235-a5e9-4bbf-b160-35e9ea04e7b7__store__product-image__b040a2fc-f15d-43f6-8c53-65536a7bb100__6c2cc842-7ddf-457b-9bce-8d6d4901c1d8.webp"},
- {n:"REF OVAL | MARCO PLATEADO",p:32000,antes:40000,m:"d",f:[UV,"Color de lente café","Marco plateado","Diseño unisex"],t:"marco dorado",img:"oval-plateado.webp",beacons:"3a603081-d5ed-4760-96b3-4e5aef1e9e89__store__product-image__c9a0677e-f8fd-45a4-9274-e2ff38b00a91__45c5c3ba-01bc-435e-8cc9-bc0b3dacaeb4.webp"},
- {n:"REF COCO | MARCO NEGRO",p:32000,antes:40000,m:"g",f:[UV,"Color de lente oscuro","Marco negro","Diseño unisex"],t:"marco gris",img:"coco-negro.png"},
+ {n:"REF OVAL | MARCO DORADO",p:30000,antes:40000,m:"d",f:[UV,"Color de lente café","Marco dorado","Diseño unisex"],t:"marco plateado",img:"oval-dorado.webp",beacons:"72b6d235-a5e9-4bbf-b160-35e9ea04e7b7__store__product-image__b040a2fc-f15d-43f6-8c53-65536a7bb100__6c2cc842-7ddf-457b-9bce-8d6d4901c1d8.webp"},
+ {n:"REF OVAL | MARCO PLATEADO",p:30000,antes:40000,m:"d",f:[UV,"Color de lente café","Marco plateado","Diseño unisex"],t:"marco dorado",img:"oval-plateado.webp",beacons:"3a603081-d5ed-4760-96b3-4e5aef1e9e89__store__product-image__c9a0677e-f8fd-45a4-9274-e2ff38b00a91__45c5c3ba-01bc-435e-8cc9-bc0b3dacaeb4.webp"},
+ {n:"REF COCO | MARCO NEGRO",p:30000,antes:40000,m:"g",f:[UV,"Color de lente oscuro","Marco negro","Diseño unisex"],t:"marco gris",img:"coco-negro.png",mas:["coco-negro.jpeg"]},
+ {n:"REF COCO | MARCO GRIS",p:30000,antes:40000,m:"g",f:[UV,"Color de lente oscuro","Marco gris","Diseño unisex"],t:"marco negro",img:"coco-gris.png"},
  {n:"REF STORM | L. AMARILLO",p:32000,antes:40000,m:"g",c:1,f:[UV,"Color de lente amarillo","Marco negro"],img:"storm-amarillo.png"},
- {n:"REF DIAMANTE | MARCO BLANCO",p:28000,antes:40000,m:"g",f:[UV,"Color de lente negro","Marco blanco","Diseño unisex"],img:"diamante-1.png",mas:["diamante-2.jpeg"]},
- {n:"REF BAHIA | MARCO BLANCO",p:28000,antes:40000,m:"g",f:[UV,"Color de lente negro","Marco blanco","Diseño unisex"],img:"bahia-1.png",mas:["bahia-2.jpeg"]},
- {n:"REF PEACH | MARCO NEGRO",p:28000,antes:40000,m:"g",f:[UV,"Color de lente negro","Marco negro","Diseño unisex"],img:"peach-2.png",mas:["peach-1.jpeg"]},
+ {n:"REF DIAMANTE | MARCO BLANCO",p:25000,antes:40000,m:"g",f:[UV,"Color de lente negro","Marco blanco","Diseño unisex"],img:"diamante-1.png",mas:["diamante-2.jpeg"]},
+ {n:"REF BAHIA | MARCO BLANCO",p:25000,antes:40000,m:"g",f:[UV,"Color de lente negro","Marco blanco","Diseño unisex"],img:"bahia-1.png",mas:["bahia-2.jpeg"]},
+ {n:"REF PEACH | MARCO NEGRO",p:25000,antes:40000,m:"g",f:[UV,"Color de lente negro","Marco negro","Diseño unisex"],img:"peach-2.png",mas:["peach-1.jpeg"]},
+ {n:"REF JUICY | MARCO BLANCO",p:20000,antes:30000,m:"g",f:[UV,"Color de lente negro","Marco blanco","Diseño unisex"],img:"juicy-regular-1.png",mas:["juicy-regular-2.png"]},
  {n:"REF HEXA | MARCO DORADO",p:20000,antes:40000,m:"d",f:[UV,"Color de lente negro","Marco dorado"],img:"hexa-1.png"},
- {n:"REF MALIBU | MARCO BLANCO",p:28000,antes:40000,m:"g",f:[UV,"Color de lente negro","Marco blanco","Diseño unisex"],t:"marco negro",img:"malibu-blanco.png",mas:["malibu-negro.png","malibu-2.jpeg"]}];
+ {n:"REF MALIBU | MARCO BLANCO",p:25000,antes:40000,m:"g",f:[UV,"Color de lente negro","Marco blanco","Diseño unisex"],t:"marco negro",img:"malibu-blanco.png",mas:["malibu-negro.png","malibu-2.jpeg"]}];
 
 // =====================================================================
 //  BANNERS (carrusel de arriba)
@@ -74,7 +76,7 @@ const P = [
 //  Para quitar un banner, bórralo o ponle // al inicio de la línea.
 // =====================================================================
 const BANNERS = [
- {tipo:"navidad", dibujo:"etiqueta", antetitulo:"Campaña de descuentos navideños", titulo:"Hasta {max}% off", texto:"20% en todo el catálogo y hasta {max}% en referencias seleccionadas", boton:"Ver ofertas", filtro:"Ofertas"},
+ {tipo:"navidad", dibujo:"etiqueta", antetitulo:"Campaña de descuentos navideños", titulo:"Hasta {max}% off", texto:"Descuentos en todo el catálogo y hasta {max}% en referencias seleccionadas", boton:"Ver ofertas", filtro:"Ofertas"},
  {tipo:"navidad", ilustracion:"santa.webp", antetitulo:"Gracias por apoyar a los emprendedores en esta Navidad", titulo:"Feliz Navidad", texto:"y próspero 2027"},
  {tipo:"navidad", dibujo:"regalo", antetitulo:"Regalos que brillan", titulo:"Nuevas referencias", texto:"Llegaron justo a tiempo para Navidad", boton:"Ver lo nuevo", filtro:"Nuevos"},
  // {img:"coleccion.webp", texto_lado:"izq", posicion:"62% 50%", posicionMovil:"58% 50%", antetitulo:"Sin género ni etiqueta", titulo:"Toda la colección", texto:"Lentes de sol y fiesta para cada estilo", boton:"Ver catálogo", filtro:"Todos"},
