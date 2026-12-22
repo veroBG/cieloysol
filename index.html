@@ -41,6 +41,10 @@ a{color:inherit}
 </style>
 <header class="hero">
   <img class="logo" src="logo.webp" alt="Accesorios Cielo & Sol">
+  <p class="sub">Colección de diciembre · Tuluá, Valle</p>
+  <div class="ctas">
+    <a class="btn llena" href="https://instagram.com/cieloysol_accesorios" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>@cieloysol_accesorios</a>
+  </div>
 </header>
 
 <style>
@@ -148,11 +152,24 @@ a{color:inherit}
 .chip[aria-pressed=true]{background:var(--tierra);border-color:var(--tierra);color:var(--crema)}
 .chip b{font-weight:500;opacity:.6;margin-left:4px}
 .buscar{flex:0 1 260px;min-height:42px;border-radius:999px;border:1.5px solid var(--linea);padding:0 18px;font:16px Quicksand,sans-serif;background:#fff;color:var(--tierra)}
-@media(max-width:600px){.buscar{flex:1 1 100%}}
+.herramientas{display:flex;gap:10px;flex:0 1 480px;flex-wrap:wrap}
+.herramientas .buscar{flex:1 1 200px}
+.orden{flex:0 1 210px;min-height:42px;border-radius:999px;border:1.5px solid var(--linea);padding:0 40px 0 18px;font:600 14px Quicksand,sans-serif;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%233B2417' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 16px center;color:var(--tierra);appearance:none;-webkit-appearance:none;cursor:pointer}
+.orden:focus-visible{outline:2px solid var(--sol);outline-offset:3px}
+@media(max-width:600px){.herramientas{flex:1 1 100%}.herramientas .buscar{flex:1 1 55%}.orden{flex:1 1 40%;font-size:13px;padding-left:14px}}
 </style>
 <div class="barra" id="catalogo">
   <div class="chips" id="chips" role="group" aria-label="Filtrar"></div>
-  <input class="buscar" id="q" type="search" placeholder="Buscar referencia…" aria-label="Buscar referencia">
+  <div class="herramientas">
+    <input class="buscar" id="q" type="search" placeholder="Buscar referencia…" aria-label="Buscar referencia">
+    <select class="orden" id="orden" aria-label="Ordenar">
+      <option value="">Ordenar: destacados</option>
+      <option value="precio-asc">Precio: menor a mayor</option>
+      <option value="precio-desc">Precio: mayor a menor</option>
+      <option value="reciente">Más recientes</option>
+      <option value="antiguo">Más antiguos</option>
+    </select>
+  </div>
 </div>
 
 <style>
@@ -262,9 +279,10 @@ footer a{color:var(--crema)}
   <p class="lem">Lentes de sol y fiesta, sin género ni etiqueta</p>
   <p>🚚 Envíos nacionales · 🏍️ Domicilios en Tuluá por $2.000 · 📲 Pedidos por Instagram</p>
   <p class="contacto">📍 Tuluá, Valle del Cauca · ✉️ <a href="mailto:cieloysolaccesorios@gmail.com">cieloysolaccesorios@gmail.com</a> · <a href="https://instagram.com/cieloysol_accesorios" target="_blank" rel="noopener">Instagram @cieloysol_accesorios</a> · Facebook: CIELO Y SOL accesorios</p>
+  <p>Precios en pesos colombianos (COP)</p>
 </footer>
 
-<script src="productos.js?v=2"></script>
+<script src="productos.js"></script>
 <script>
 {
 const foto = x => "img/" + x.img;
@@ -299,7 +317,15 @@ chips.innerHTML = FILTROS.map((f,i)=>`<button class="chip" aria-pressed="${i===0
 const obs = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add("ver"); obs.unobserve(e.target); } }), {threshold:.12});
 function pintar(){
   const t = q.value.trim().toUpperCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
-  const lista = P.filter(FILTROS[activo][1]).filter(x=>!t || x.n.normalize("NFD").replace(/[̀-ͯ]/g,"").includes(t));
+  let lista = P.filter(FILTROS[activo][1]).filter(x=>!t || x.n.normalize("NFD").replace(/[̀-ͯ]/g,"").includes(t));
+  const o = orden.value, pos = x => P.indexOf(x);
+  // fecha: "AAAA-MM-DD" (opcional). Sin fecha cuenta como antigua; "nuevo" va antes que el resto.
+  const edad = x => (x.fecha ? Date.parse(x.fecha) : 0) + (x.nuevo ? 1 : 0);
+  const ago = x => x.agotado ? 1 : 0;
+  if(o==="precio-asc")  lista = [...lista].sort((a,b)=> ago(a)-ago(b) || a.p-b.p || pos(a)-pos(b));
+  if(o==="precio-desc") lista = [...lista].sort((a,b)=> ago(a)-ago(b) || b.p-a.p || pos(a)-pos(b));
+  if(o==="reciente")    lista = [...lista].sort((a,b)=> ago(a)-ago(b) || edad(b)-edad(a) || pos(a)-pos(b));
+  if(o==="antiguo")     lista = [...lista].sort((a,b)=> ago(a)-ago(b) || edad(a)-edad(b) || pos(b)-pos(a));
   cuenta.textContent = `${lista.length} referencia${lista.length===1?"":"s"}`;
   grid.innerHTML = lista.length ? lista.map((x,i)=>`
     <article class="card${x.agotado?" agotado":""}" style="--d:${(i%4)*.08}s;--f:${-(i*.7)%6}s">
@@ -331,6 +357,8 @@ chips.addEventListener("click", e=>{
   pintar();
 });
 q.addEventListener("input", pintar);
+const orden = document.getElementById("orden");
+orden.addEventListener("change", pintar);
 
 const vista = document.getElementById("detalle"), det = document.getElementById("det"), otras = document.getElementById("otras");
 const titulo = document.title;
